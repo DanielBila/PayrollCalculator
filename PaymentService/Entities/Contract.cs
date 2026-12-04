@@ -15,7 +15,6 @@ namespace PaymentService.Entities
         public Contract(int number, DateTime date, double totalValue)
         {
             Number = number;
-            Number = number;
             Date = date;
             TotalValue = totalValue;
         }
@@ -24,7 +23,7 @@ namespace PaymentService.Entities
             StringBuilder sb = new StringBuilder();
             foreach (var item in Installments) 
             {
-                sb.AppendLine($"{item.DueDate.ToShortDateString()} - {item.Amount.ToString("C2", new CultureInfo("en-us"))}");                
+                sb.AppendLine($"{item.DueDate.ToString("dd/MM/yyyy")} - {item.Amount.ToString("C2", new CultureInfo("en-us"))}");                
             }
             return sb.ToString();
         }         
